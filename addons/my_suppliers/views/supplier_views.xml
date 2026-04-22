@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_my_supplier_list" model="ir.ui.view">
+        <field name="name">my.supplier.list</field>
+        <field name="model">my.supplier</field>
+        <field name="arch" type="xml">
+            <list string="Suppliers">
+                <field name="name"/>
+                <field name="product_category"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="lead_time"/>
+                <field name="rating"/>
+                <field name="contract_start"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_my_supplier_form" model="ir.ui.view">
+        <field name="name">my.supplier.form</field>
+        <field name="model">my.supplier</field>
+        <field name="arch" type="xml">
+            <form string="Supplier">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="product_category"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="lead_time"/>
+                        <field name="rating"/>
+                        <field name="contract_start"/>
+                        <field name="address"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_my_supplier" model="ir.actions.act_window">
+        <field name="name">My Suppliers</field>
+        <field name="res_model">my.supplier</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_my_suppliers_root" name="My Suppliers" sequence="13"/>
+    <menuitem id="menu_my_supplier" name="Suppliers" parent="menu_my_suppliers_root" action="action_my_supplier" sequence="1"/>
+</odoo>

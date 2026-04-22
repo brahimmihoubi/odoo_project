@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_my_product_user,my.product.user,model_my_product,base.group_user,1,1,1,0
+access_my_product_manager,my.product.manager,model_my_product,base.group_system,1,1,1,1

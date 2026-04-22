@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action -->
+    <record id="action_report_my_product" model="ir.actions.report">
+        <field name="name">Product Report</field>
+        <field name="model">my.product</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">my_company.report_my_product_template</field>
+        <field name="report_file">my_company.report_my_product_template</field>
+        <field name="binding_model_id" ref="model_my_product"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Template -->
+    <template id="report_my_product_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Product Report</h2>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Date Added</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><t t-esc="doc.name"/></td>
+                                    <td><t t-esc="doc.category"/></td>
+                                    <td><t t-esc="doc.price"/></td>
+                                    <td><t t-esc="doc.quantity"/></td>
+                                    <td><t t-esc="doc.date_added"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
